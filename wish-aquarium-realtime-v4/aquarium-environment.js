@@ -8,8 +8,8 @@ const view=(()=>{
  let capsule=false,ratio=16/9,scale=.95,bleed=true,shiftX=0,shiftY=0,calibrating=false;
  const CAL_KEY='wish-capsule-calibration';
  try{
-  const params=new URLSearchParams(location.search),r=Number(params.get('rotate'));
-  capsule=params.get('shape')==='capsule';
+  const params=new URLSearchParams(location.search),r=Number(params.get('rotate') ?? '270');
+  capsule=(params.get('shape') ?? 'capsule')==='capsule';
   const requested=Number(params.get('capsuleRatio'));
   if(Number.isFinite(requested)&&requested>=1.2&&requested<=6)ratio=requested;
   // capsuleScale: size of the capsule on screen (default .95; the soft edge takes a little more).
